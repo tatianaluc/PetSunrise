@@ -33,5 +33,29 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana.Properties {
                 return ((string)(this["PetSunriseDBConnectionString"]));
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string Usuario {
+            get {
+                return ((string)(this["Usuario"]));
+            }
+            set {
+                this["Usuario"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string Rol {
+            get {
+                return ((string)(this["Rol"]));
+            }
+            set {
+                this["Rol"] = value;
+            }
+        }
     }
 }

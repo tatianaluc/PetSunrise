@@ -31,37 +31,46 @@
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.Label usuarioLabel;
             System.Windows.Forms.Label passLabel;
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(formLogin));
             this.pbLogo = new System.Windows.Forms.PictureBox();
             this.lblTitulo = new System.Windows.Forms.Label();
             this.lblFrase = new System.Windows.Forms.Label();
             this.petSunriseDBDataSet = new DAM2_DI_PetSunrise_DeLuca_Tatiana.PetSunriseDBDataSet();
             this.petSunriseDBDataSetBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.empleadosBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.empleadosTableAdapter = new DAM2_DI_PetSunrise_DeLuca_Tatiana.PetSunriseDBDataSetTableAdapters.EmpleadosTableAdapter();
             this.empleadosBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
             this.tableAdapterManager = new DAM2_DI_PetSunrise_DeLuca_Tatiana.PetSunriseDBDataSetTableAdapters.TableAdapterManager();
-            this.label1 = new System.Windows.Forms.Label();
-            this.tbUsuario = new System.Windows.Forms.TextBox();
-            this.tbPass = new System.Windows.Forms.TextBox();
             this.usuarioTextBox = new System.Windows.Forms.TextBox();
             this.passTextBox = new System.Windows.Forms.TextBox();
+            this.btnVer = new System.Windows.Forms.Button();
+            this.btnEntrar = new System.Windows.Forms.Button();
             usuarioLabel = new System.Windows.Forms.Label();
             passLabel = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pbLogo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.petSunriseDBDataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.petSunriseDBDataSetBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.empleadosBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.empleadosBindingSource1)).BeginInit();
             this.SuspendLayout();
             // 
             // usuarioLabel
             // 
             usuarioLabel.AutoSize = true;
-            usuarioLabel.Location = new System.Drawing.Point(92, 337);
+            usuarioLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            usuarioLabel.Location = new System.Drawing.Point(105, 250);
             usuarioLabel.Name = "usuarioLabel";
-            usuarioLabel.Size = new System.Drawing.Size(44, 13);
+            usuarioLabel.Size = new System.Drawing.Size(57, 17);
             usuarioLabel.TabIndex = 6;
-            usuarioLabel.Text = "usuario:";
+            usuarioLabel.Text = "Usuario:";
+            // 
+            // passLabel
+            // 
+            passLabel.AutoSize = true;
+            passLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            passLabel.Location = new System.Drawing.Point(81, 276);
+            passLabel.Name = "passLabel";
+            passLabel.Size = new System.Drawing.Size(80, 17);
+            passLabel.TabIndex = 7;
+            passLabel.Text = "Contraseña:";
             // 
             // pbLogo
             // 
@@ -80,7 +89,7 @@
             this.lblTitulo.Location = new System.Drawing.Point(109, 170);
             this.lblTitulo.Name = "lblTitulo";
             this.lblTitulo.Size = new System.Drawing.Size(166, 34);
-            this.lblTitulo.TabIndex = 2;
+            this.lblTitulo.TabIndex = 4;
             this.lblTitulo.Text = "Pet Sunrise";
             this.lblTitulo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -91,7 +100,7 @@
             this.lblFrase.Location = new System.Drawing.Point(110, 204);
             this.lblFrase.Name = "lblFrase";
             this.lblFrase.Size = new System.Drawing.Size(164, 23);
-            this.lblFrase.TabIndex = 3;
+            this.lblFrase.TabIndex = 5;
             this.lblFrase.Text = "Tienda Animal";
             this.lblFrase.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -104,11 +113,6 @@
             // 
             this.petSunriseDBDataSetBindingSource.DataSource = this.petSunriseDBDataSet;
             this.petSunriseDBDataSetBindingSource.Position = 0;
-            // 
-            // empleadosBindingSource
-            // 
-            this.empleadosBindingSource.DataMember = "Empleados";
-            this.empleadosBindingSource.DataSource = this.petSunriseDBDataSetBindingSource;
             // 
             // empleadosTableAdapter
             // 
@@ -134,72 +138,70 @@
             this.tableAdapterManager.UpdateOrder = DAM2_DI_PetSunrise_DeLuca_Tatiana.PetSunriseDBDataSetTableAdapters.TableAdapterManager.UpdateOrderOption.InsertUpdateDelete;
             this.tableAdapterManager.VentasTableAdapter = null;
             // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(101, 256);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(35, 13);
-            this.label1.TabIndex = 6;
-            this.label1.Text = "label1";
-            // 
-            // tbUsuario
-            // 
-            this.tbUsuario.Location = new System.Drawing.Point(142, 253);
-            this.tbUsuario.Name = "tbUsuario";
-            this.tbUsuario.Size = new System.Drawing.Size(100, 20);
-            this.tbUsuario.TabIndex = 4;
-            // 
-            // tbPass
-            // 
-            this.tbPass.Location = new System.Drawing.Point(142, 279);
-            this.tbPass.Name = "tbPass";
-            this.tbPass.Size = new System.Drawing.Size(100, 20);
-            this.tbPass.TabIndex = 5;
-            // 
             // usuarioTextBox
             // 
-            this.usuarioTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.empleadosBindingSource1, "usuario", true));
-            this.usuarioTextBox.Location = new System.Drawing.Point(142, 334);
+            this.usuarioTextBox.Location = new System.Drawing.Point(167, 247);
             this.usuarioTextBox.Name = "usuarioTextBox";
-            this.usuarioTextBox.Size = new System.Drawing.Size(100, 20);
-            this.usuarioTextBox.TabIndex = 7;
-            // 
-            // passLabel
-            // 
-            passLabel.AutoSize = true;
-            passLabel.Location = new System.Drawing.Point(51, 373);
-            passLabel.Name = "passLabel";
-            passLabel.Size = new System.Drawing.Size(32, 13);
-            passLabel.TabIndex = 8;
-            passLabel.Text = "pass:";
+            this.usuarioTextBox.Size = new System.Drawing.Size(100, 22);
+            this.usuarioTextBox.TabIndex = 0;
             // 
             // passTextBox
             // 
-            this.passTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.empleadosBindingSource1, "pass", true));
-            this.passTextBox.Location = new System.Drawing.Point(89, 370);
+            this.passTextBox.Location = new System.Drawing.Point(167, 273);
             this.passTextBox.Name = "passTextBox";
-            this.passTextBox.Size = new System.Drawing.Size(100, 20);
-            this.passTextBox.TabIndex = 9;
+            this.passTextBox.Size = new System.Drawing.Size(100, 22);
+            this.passTextBox.TabIndex = 1;
+            this.passTextBox.UseSystemPasswordChar = true;
+            // 
+            // btnVer
+            // 
+            this.btnVer.BackgroundImage = global::DAM2_DI_PetSunrise_DeLuca_Tatiana.Properties.Resources.pass;
+            this.btnVer.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnVer.FlatAppearance.BorderSize = 0;
+            this.btnVer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVer.Location = new System.Drawing.Point(273, 271);
+            this.btnVer.Name = "btnVer";
+            this.btnVer.Size = new System.Drawing.Size(25, 22);
+            this.btnVer.TabIndex = 2;
+            this.btnVer.TabStop = false;
+            this.btnVer.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
+            this.btnVer.UseVisualStyleBackColor = true;
+            this.btnVer.Click += new System.EventHandler(this.btnVer_Click);
+            // 
+            // btnEntrar
+            // 
+            this.btnEntrar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
+            this.btnEntrar.FlatAppearance.BorderSize = 0;
+            this.btnEntrar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEntrar.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
+            this.btnEntrar.Location = new System.Drawing.Point(143, 312);
+            this.btnEntrar.Name = "btnEntrar";
+            this.btnEntrar.Size = new System.Drawing.Size(99, 28);
+            this.btnEntrar.TabIndex = 8;
+            this.btnEntrar.Text = "Iniciar Sesión";
+            this.btnEntrar.UseVisualStyleBackColor = false;
+            this.btnEntrar.Click += new System.EventHandler(this.btnEntrar_Click);
             // 
             // formLogin
             // 
+            this.AcceptButton = this.btnEntrar;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(243)))), ((int)(((byte)(224)))));
             this.ClientSize = new System.Drawing.Size(384, 422);
+            this.Controls.Add(this.btnEntrar);
+            this.Controls.Add(this.btnVer);
             this.Controls.Add(passLabel);
             this.Controls.Add(this.passTextBox);
             this.Controls.Add(usuarioLabel);
             this.Controls.Add(this.usuarioTextBox);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.tbPass);
-            this.Controls.Add(this.tbUsuario);
             this.Controls.Add(this.lblFrase);
             this.Controls.Add(this.lblTitulo);
             this.Controls.Add(this.pbLogo);
+            this.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ForeColor = System.Drawing.Color.Maroon;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "formLogin";
@@ -209,7 +211,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.pbLogo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.petSunriseDBDataSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.petSunriseDBDataSetBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.empleadosBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.empleadosBindingSource1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -223,15 +224,13 @@
         private System.Windows.Forms.Label lblFrase;
         private System.Windows.Forms.BindingSource petSunriseDBDataSetBindingSource;
         private PetSunriseDBDataSet petSunriseDBDataSet;
-        private System.Windows.Forms.BindingSource empleadosBindingSource;
         private PetSunriseDBDataSetTableAdapters.EmpleadosTableAdapter empleadosTableAdapter;
         private System.Windows.Forms.BindingSource empleadosBindingSource1;
         private PetSunriseDBDataSetTableAdapters.TableAdapterManager tableAdapterManager;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox tbUsuario;
-        private System.Windows.Forms.TextBox tbPass;
         private System.Windows.Forms.TextBox usuarioTextBox;
         private System.Windows.Forms.TextBox passTextBox;
+        private System.Windows.Forms.Button btnVer;
+        private System.Windows.Forms.Button btnEntrar;
     }
 }
 

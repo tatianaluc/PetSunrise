@@ -60,5 +60,12 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana
                 btnEmpleados.Visible = false;  // Vendedor y Almacén no lo ven
             }
         }
+
+        private void btnVentas_Click(object sender, EventArgs e)
+        {
+            //Abrir el maestro detalle de ventas
+            formVentas fVentas = new formVentas();
+            fVentas.ShowDialog();
+        }
     }
 }

@@ -152,6 +152,14 @@
     </Content>
     <None Include="Resources\logo.png" />
     <None Include="Resources\pass.png" />
+    <None Include="Resources\ventas.png" />
+    <None Include="Resources\ventas1.png" />
+    <None Include="Resources\compras.png" />
+    <None Include="Resources\clientes.png" />
+    <None Include="Resources\proveedores.png" />
+    <None Include="Resources\productos.png" />
+    <None Include="Resources\categoria.png" />
+    <None Include="Resources\empleados.png" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="SqlServerTypes\x64\msvcr120.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

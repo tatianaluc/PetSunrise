@@ -34,6 +34,9 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana
 
             // Debajo pongo el nombre de usuario que ha entrado
             lblRol.Text += Properties.Settings.Default.Usuario;
+
+            //creamos un metodo que se muestren los botones segun el rol del usuario que ha iniciado sesion
+            Mostrar();
         }
 
         private void btnCerrarSesion_Click(object sender, EventArgs e)
@@ -43,6 +46,19 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana
             // Cerramos el menu
             this.Close();
             
+        }
+
+        private void Mostrar()
+        {
+            //El único botoón que solo puede ver el admin es el de empleados, asi que si es quien inicia sesion, se le muestra
+            if (Properties.Settings.Default.Rol == "Administrador")
+            {
+                btnEmpleados.Visible = true;   // el administrador ve Empleados
+            }
+            else
+            {
+                btnEmpleados.Visible = false;  // Vendedor y Almacén no lo ven
+            }
         }
     }
 }

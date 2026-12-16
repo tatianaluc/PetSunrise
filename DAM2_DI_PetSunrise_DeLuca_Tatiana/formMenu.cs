@@ -37,6 +37,7 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana
 
             //creamos un metodo que se muestren los botones segun el rol del usuario que ha iniciado sesion
             Mostrar();
+            fMenu = this;
         }
 
         private void btnCerrarSesion_Click(object sender, EventArgs e)

@@ -153,10 +153,10 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="PetSunriseDB.mdf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="PetSunriseDB_log.ldf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <DependentUpon>PetSunriseDB.mdf</DependentUpon>
     </Content>
     <None Include="Resources\logo.png" />
@@ -169,6 +169,8 @@
     <None Include="Resources\productos.png" />
     <None Include="Resources\categoria.png" />
     <None Include="Resources\empleados.png" />
+    <None Include="Resources\ok.png" />
+    <None Include="Resources\cancel.png" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="SqlServerTypes\x64\msvcr120.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

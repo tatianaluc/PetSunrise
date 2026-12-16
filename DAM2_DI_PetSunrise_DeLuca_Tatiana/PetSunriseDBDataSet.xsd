@@ -1398,10 +1398,10 @@ SELECT idVenta, idCliente, idEmpleado, numFactura, fechaVenta, metodoPago, descu
         <xs:element name="DetalleVentas" msprop:Generator_RowEvHandlerName="DetalleVentasRowChangeEventHandler" msprop:Generator_RowDeletedName="DetalleVentasRowDeleted" msprop:Generator_RowDeletingName="DetalleVentasRowDeleting" msprop:Generator_RowEvArgName="DetalleVentasRowChangeEvent" msprop:Generator_TablePropName="DetalleVentas" msprop:Generator_RowChangedName="DetalleVentasRowChanged" msprop:Generator_RowChangingName="DetalleVentasRowChanging" msprop:Generator_TableClassName="DetalleVentasDataTable" msprop:Generator_RowClassName="DetalleVentasRow" msprop:Generator_TableVarName="tableDetalleVentas" msprop:Generator_UserTableName="DetalleVentas">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="idDetalleVenta" msprop:Generator_ColumnPropNameInRow="idDetalleVenta" msprop:Generator_ColumnPropNameInTable="idDetalleVentaColumn" msprop:Generator_ColumnVarNameInTable="columnidDetalleVenta" msprop:Generator_UserColumnName="idDetalleVenta" type="xs:int" />
+              <xs:element name="idDetalleVenta" msprop:Generator_ColumnPropNameInRow="idDetalleVenta" msprop:Generator_ColumnPropNameInTable="idDetalleVentaColumn" msprop:Generator_ColumnVarNameInTable="columnidDetalleVenta" msprop:Generator_UserColumnName="idDetalleVenta" msdata:AutoIncrement="true" msdata:AutoIncrementSeed="1" type="xs:int" />
               <xs:element name="idVenta" msprop:Generator_ColumnPropNameInRow="idVenta" msprop:Generator_ColumnPropNameInTable="idVentaColumn" msprop:Generator_ColumnVarNameInTable="columnidVenta" msprop:Generator_UserColumnName="idVenta" type="xs:int" />
               <xs:element name="idProducto" msprop:Generator_ColumnPropNameInRow="idProducto" msprop:Generator_ColumnPropNameInTable="idProductoColumn" msprop:Generator_ColumnVarNameInTable="columnidProducto" msprop:Generator_UserColumnName="idProducto" type="xs:int" />
-              <xs:element name="cantidad" msprop:Generator_ColumnPropNameInRow="cantidad" msprop:Generator_ColumnPropNameInTable="cantidadColumn" msprop:Generator_ColumnVarNameInTable="columncantidad" msprop:Generator_UserColumnName="cantidad" type="xs:int" />
+              <xs:element name="cantidad" msprop:Generator_ColumnPropNameInRow="cantidad" msprop:Generator_ColumnPropNameInTable="cantidadColumn" msprop:Generator_ColumnVarNameInTable="columncantidad" msprop:Generator_UserColumnName="cantidad" default="1" type="xs:int" />
               <xs:element name="precioUnitario" msprop:Generator_ColumnPropNameInRow="precioUnitario" msprop:Generator_ColumnPropNameInTable="precioUnitarioColumn" msprop:Generator_ColumnVarNameInTable="columnprecioUnitario" msprop:Generator_UserColumnName="precioUnitario" type="xs:decimal" />
               <xs:element name="totalLinea" msprop:Generator_ColumnPropNameInRow="totalLinea" msprop:Generator_ColumnPropNameInTable="totalLineaColumn" msprop:Generator_ColumnVarNameInTable="columntotalLinea" msprop:Generator_UserColumnName="totalLinea" type="xs:decimal" minOccurs="0" />
               <xs:element name="categoria" msprop:Generator_ColumnPropNameInRow="categoria" msprop:Generator_ColumnPropNameInTable="categoriaColumn" msprop:Generator_ColumnVarNameInTable="columncategoria" msprop:Generator_UserColumnName="categoria" minOccurs="0">
@@ -1777,7 +1777,7 @@ SELECT idVenta, idCliente, idEmpleado, numFactura, fechaVenta, metodoPago, descu
         <xs:element name="Ventas" msprop:Generator_RowEvHandlerName="VentasRowChangeEventHandler" msprop:Generator_RowDeletedName="VentasRowDeleted" msprop:Generator_RowDeletingName="VentasRowDeleting" msprop:Generator_RowEvArgName="VentasRowChangeEvent" msprop:Generator_TablePropName="Ventas" msprop:Generator_RowChangedName="VentasRowChanged" msprop:Generator_RowChangingName="VentasRowChanging" msprop:Generator_TableClassName="VentasDataTable" msprop:Generator_RowClassName="VentasRow" msprop:Generator_TableVarName="tableVentas" msprop:Generator_UserTableName="Ventas">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="idVenta" msprop:Generator_ColumnPropNameInRow="idVenta" msprop:Generator_ColumnPropNameInTable="idVentaColumn" msprop:Generator_ColumnVarNameInTable="columnidVenta" msprop:Generator_UserColumnName="idVenta" type="xs:int" />
+              <xs:element name="idVenta" msprop:Generator_ColumnPropNameInRow="idVenta" msprop:Generator_ColumnPropNameInTable="idVentaColumn" msprop:Generator_ColumnVarNameInTable="columnidVenta" msprop:Generator_UserColumnName="idVenta" msdata:AutoIncrement="true" msdata:AutoIncrementSeed="1" type="xs:int" />
               <xs:element name="idCliente" msprop:Generator_ColumnPropNameInRow="idCliente" msprop:Generator_ColumnPropNameInTable="idClienteColumn" msprop:Generator_ColumnVarNameInTable="columnidCliente" msprop:Generator_UserColumnName="idCliente" type="xs:int" />
               <xs:element name="idEmpleado" msprop:Generator_ColumnPropNameInRow="idEmpleado" msprop:Generator_ColumnPropNameInTable="idEmpleadoColumn" msprop:Generator_ColumnVarNameInTable="columnidEmpleado" msprop:Generator_UserColumnName="idEmpleado" type="xs:int" minOccurs="0" />
               <xs:element name="numFactura" msprop:Generator_ColumnPropNameInRow="numFactura" msprop:Generator_ColumnPropNameInTable="numFacturaColumn" msprop:Generator_ColumnVarNameInTable="columnnumFactura" msprop:Generator_UserColumnName="numFactura" minOccurs="0">
@@ -1795,8 +1795,8 @@ SELECT idVenta, idCliente, idEmpleado, numFactura, fechaVenta, metodoPago, descu
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="descuento" msprop:Generator_ColumnPropNameInRow="descuento" msprop:Generator_ColumnPropNameInTable="descuentoColumn" msprop:Generator_ColumnVarNameInTable="columndescuento" msprop:Generator_UserColumnName="descuento" type="xs:int" />
-              <xs:element name="tax" msprop:Generator_ColumnPropNameInRow="tax" msprop:Generator_ColumnPropNameInTable="taxColumn" msprop:Generator_ColumnVarNameInTable="columntax" msprop:Generator_UserColumnName="tax" type="xs:int" />
+              <xs:element name="descuento" msprop:Generator_ColumnPropNameInRow="descuento" msprop:Generator_ColumnPropNameInTable="descuentoColumn" msprop:Generator_ColumnVarNameInTable="columndescuento" msprop:Generator_UserColumnName="descuento" default="0" type="xs:int" />
+              <xs:element name="tax" msprop:Generator_ColumnPropNameInRow="tax" msprop:Generator_ColumnPropNameInTable="taxColumn" msprop:Generator_ColumnVarNameInTable="columntax" msprop:Generator_UserColumnName="tax" default="21" type="xs:int" />
               <xs:element name="notas" msprop:Generator_ColumnPropNameInRow="notas" msprop:Generator_ColumnPropNameInTable="notasColumn" msprop:Generator_ColumnVarNameInTable="columnnotas" msprop:Generator_UserColumnName="notas" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
@@ -1827,7 +1827,7 @@ SELECT idVenta, idCliente, idEmpleado, numFactura, fechaVenta, metodoPago, descu
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="estado" msprop:Generator_ColumnPropNameInRow="estado" msprop:Generator_ColumnPropNameInTable="estadoColumn" msprop:Generator_ColumnVarNameInTable="columnestado" msprop:Generator_UserColumnName="estado">
+              <xs:element name="estado" msprop:Generator_ColumnPropNameInRow="estado" msprop:Generator_ColumnPropNameInTable="estadoColumn" msprop:Generator_ColumnVarNameInTable="columnestado" msprop:Generator_UserColumnName="estado" default="Pendiente">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="10" />

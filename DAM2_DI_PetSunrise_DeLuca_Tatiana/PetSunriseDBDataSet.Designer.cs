@@ -2634,9 +2634,13 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana {
                                 this.columnidDetalleVenta}, true));
                 this.columnidDetalleVenta.AllowDBNull = false;
                 this.columnidDetalleVenta.Unique = true;
+                this.columnidDetalleVenta.AutoIncrement = true;
+                this.columnidDetalleVenta.AutoIncrementSeed = 1;
+                this.columnidDetalleVenta.AutoIncrementStep = 1;
                 this.columnidVenta.AllowDBNull = false;
                 this.columnidProducto.AllowDBNull = false;
                 this.columncantidad.AllowDBNull = false;
+                this.columncantidad.DefaultValue = ((int)(1));
                 this.columnprecioUnitario.AllowDBNull = false;
                 this.columncategoria.MaxLength = 30;
                 this.columnnombreProducto.MaxLength = 60;
@@ -5069,18 +5073,24 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana {
                                 this.columnidVenta}, true));
                 this.columnidVenta.AllowDBNull = false;
                 this.columnidVenta.Unique = true;
+                this.columnidVenta.AutoIncrement = true;
+                this.columnidVenta.AutoIncrementSeed = 1;
+                this.columnidVenta.AutoIncrementStep = 1;
                 this.columnidCliente.AllowDBNull = false;
                 this.columnnumFactura.MaxLength = 15;
                 this.columnfechaVenta.AllowDBNull = false;
                 this.columnmetodoPago.AllowDBNull = false;
                 this.columnmetodoPago.MaxLength = 20;
                 this.columndescuento.AllowDBNull = false;
+                this.columndescuento.DefaultValue = ((int)(0));
                 this.columntax.AllowDBNull = false;
+                this.columntax.DefaultValue = ((int)(21));
                 this.columnnotas.MaxLength = 200;
                 this.columnnombreCliente.MaxLength = 60;
                 this.columndireccionVenta.MaxLength = 80;
                 this.columndniCliente.MaxLength = 9;
                 this.columnestado.AllowDBNull = false;
+                this.columnestado.DefaultValue = ((string)("Pendiente"));
                 this.columnestado.MaxLength = 10;
             }
             

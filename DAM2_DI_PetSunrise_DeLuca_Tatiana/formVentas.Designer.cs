@@ -49,6 +49,8 @@
             this.ventasTableAdapter = new DAM2_DI_PetSunrise_DeLuca_Tatiana.PetSunriseDBDataSetTableAdapters.VentasTableAdapter();
             this.tableAdapterManager = new DAM2_DI_PetSunrise_DeLuca_Tatiana.PetSunriseDBDataSetTableAdapters.TableAdapterManager();
             this.gbVentas = new System.Windows.Forms.GroupBox();
+            this.btnVentaOk = new System.Windows.Forms.Button();
+            this.btnVentaCancel = new System.Windows.Forms.Button();
             this.pnlCamposMaestro = new System.Windows.Forms.Panel();
             this.importeTotalTextBox = new System.Windows.Forms.TextBox();
             this.direccionVentaTextBox = new System.Windows.Forms.TextBox();
@@ -64,6 +66,9 @@
             this.importeBaseTextBox = new System.Windows.Forms.TextBox();
             this.nombreClienteTextBox = new System.Windows.Forms.TextBox();
             this.grpDetalle = new System.Windows.Forms.GroupBox();
+            this.btnTerminar = new System.Windows.Forms.Button();
+            this.btnLineaOk = new System.Windows.Forms.Button();
+            this.btnLineaCancel = new System.Windows.Forms.Button();
             this.bnDetalle = new System.Windows.Forms.BindingNavigator(this.components);
             this.detalleVentasBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tsbDPrimero = new System.Windows.Forms.ToolStripButton();
@@ -78,8 +83,10 @@
             this.picProducto = new System.Windows.Forms.PictureBox();
             this.lblCategoriaTxt = new System.Windows.Forms.Label();
             this.cboCategoria = new System.Windows.Forms.ComboBox();
+            this.categoriasBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.lblProductoTxt = new System.Windows.Forms.Label();
             this.cboProducto = new System.Windows.Forms.ComboBox();
+            this.fKProductosCategoriasBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.lblCantidadTxt = new System.Windows.Forms.Label();
             this.numCantidad = new System.Windows.Forms.NumericUpDown();
             this.lblMarcaTxt = new System.Windows.Forms.Label();
@@ -92,8 +99,8 @@
             this.lblEur4 = new System.Windows.Forms.Label();
             this.dgvLineas = new System.Windows.Forms.DataGridView();
             this.dataGridViewTextBoxColumn7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn8 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colProducto = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.colMarca = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -118,6 +125,19 @@
             this.tsbSiguiente = new System.Windows.Forms.ToolStripButton();
             this.tsbUltimo = new System.Windows.Forms.ToolStripButton();
             this.detalleVentasTableAdapter = new DAM2_DI_PetSunrise_DeLuca_Tatiana.PetSunriseDBDataSetTableAdapters.DetalleVentasTableAdapter();
+            this.petSunriseDBDataSetBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.categoriasTableAdapter = new DAM2_DI_PetSunrise_DeLuca_Tatiana.PetSunriseDBDataSetTableAdapters.CategoriasTableAdapter();
+            this.productosTableAdapter = new DAM2_DI_PetSunrise_DeLuca_Tatiana.PetSunriseDBDataSetTableAdapters.ProductosTableAdapter();
+            this.clientesBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.productosBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.clientesTableAdapter = new DAM2_DI_PetSunrise_DeLuca_Tatiana.PetSunriseDBDataSetTableAdapters.ClientesTableAdapter();
+            this.proveedoresTableAdapter = new DAM2_DI_PetSunrise_DeLuca_Tatiana.PetSunriseDBDataSetTableAdapters.ProveedoresTableAdapter();
+            this.empleadosTableAdapter = new DAM2_DI_PetSunrise_DeLuca_Tatiana.PetSunriseDBDataSetTableAdapters.EmpleadosTableAdapter();
+            this.grpBusqueda = new System.Windows.Forms.GroupBox();
+            this.cboBuscarPor = new System.Windows.Forms.ComboBox();
+            this.txtBuscar = new System.Windows.Forms.TextBox();
+            this.btnBuscar = new System.Windows.Forms.Button();
+            this.btnLimpiar = new System.Windows.Forms.Button();
             idVentaLabel = new System.Windows.Forms.Label();
             idClienteLabel = new System.Windows.Forms.Label();
             fechaVentaLabel = new System.Windows.Forms.Label();
@@ -143,12 +163,17 @@
             this.tsDetalle.SuspendLayout();
             this.pnlLinea.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picProducto)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.categoriasBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.fKProductosCategoriasBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLineas)).BeginInit();
             this.pnlSuperior.SuspendLayout();
             this.tsAcciones.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bnVentas)).BeginInit();
             this.bnVentas.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.petSunriseDBDataSetBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.clientesBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.productosBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // idVentaLabel
@@ -167,7 +192,7 @@
             idClienteLabel.Name = "idClienteLabel";
             idClienteLabel.Size = new System.Drawing.Size(70, 17);
             idClienteLabel.TabIndex = 34;
-            idClienteLabel.Text = "Nº cliente:";
+            idClienteLabel.Text = "Cliente:";
             // 
             // fechaVentaLabel
             // 
@@ -289,7 +314,7 @@
             this.tableAdapterManager.ClientesTableAdapter = null;
             this.tableAdapterManager.ComprasTableAdapter = null;
             this.tableAdapterManager.DetalleComprasTableAdapter = null;
-            this.tableAdapterManager.DetalleVentasTableAdapter = null;
+            this.tableAdapterManager.DetalleVentasTableAdapter = this.detalleVentasTableAdapter;
             this.tableAdapterManager.EmpleadosTableAdapter = null;
             this.tableAdapterManager.MascotasTableAdapter = null;
             this.tableAdapterManager.ProductosTableAdapter = null;
@@ -299,6 +324,8 @@
             // 
             // gbVentas
             // 
+            this.gbVentas.Controls.Add(this.btnVentaOk);
+            this.gbVentas.Controls.Add(this.btnVentaCancel);
             this.gbVentas.Controls.Add(this.pnlCamposMaestro);
             this.gbVentas.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.gbVentas.ForeColor = System.Drawing.Color.Maroon;
@@ -308,6 +335,27 @@
             this.gbVentas.TabIndex = 31;
             this.gbVentas.TabStop = false;
             this.gbVentas.Text = "Datos de la venta";
+            // 
+            // btnVentaOk
+            // 
+            this.btnVentaOk.AccessibleRole = System.Windows.Forms.AccessibleRole.None;
+            this.btnVentaOk.Image = global::DAM2_DI_PetSunrise_DeLuca_Tatiana.Properties.Resources.ok;
+            this.btnVentaOk.Location = new System.Drawing.Point(934, 233);
+            this.btnVentaOk.Name = "btnVentaOk";
+            this.btnVentaOk.Click += new System.EventHandler(this.btnVentaOk_Click);
+            this.btnVentaOk.Size = new System.Drawing.Size(56, 53);
+            this.btnVentaOk.TabIndex = 2;
+            this.btnVentaOk.UseVisualStyleBackColor = true;
+            // 
+            // btnVentaCancel
+            // 
+            this.btnVentaCancel.Image = global::DAM2_DI_PetSunrise_DeLuca_Tatiana.Properties.Resources.cancel;
+            this.btnVentaCancel.Location = new System.Drawing.Point(1012, 233);
+            this.btnVentaCancel.Name = "btnVentaCancel";
+            this.btnVentaCancel.Size = new System.Drawing.Size(56, 53);
+            this.btnVentaCancel.TabIndex = 1;
+            this.btnVentaCancel.UseVisualStyleBackColor = true;
+            this.btnVentaCancel.Click += new System.EventHandler(this.btnVentaCancel_Click);
             // 
             // pnlCamposMaestro
             // 
@@ -337,6 +385,7 @@
             this.pnlCamposMaestro.Controls.Add(fechaVentaLabel);
             this.pnlCamposMaestro.Controls.Add(this.nombreClienteLabel);
             this.pnlCamposMaestro.Controls.Add(this.nombreClienteTextBox);
+            this.pnlCamposMaestro.Enabled = false;
             this.pnlCamposMaestro.Location = new System.Drawing.Point(8, 22);
             this.pnlCamposMaestro.Name = "pnlCamposMaestro";
             this.pnlCamposMaestro.Size = new System.Drawing.Size(920, 264);
@@ -377,7 +426,13 @@
             // metodoPagoComboBox
             // 
             this.metodoPagoComboBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.ventasBindingSource, "metodoPago", true));
+            this.metodoPagoComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.metodoPagoComboBox.FormattingEnabled = true;
+            this.metodoPagoComboBox.Items.AddRange(new object[] {
+            "Tarjeta",
+            "Efectivo",
+            "Bizum",
+            "Transferencia"});
             this.metodoPagoComboBox.Location = new System.Drawing.Point(700, 10);
             this.metodoPagoComboBox.Name = "metodoPagoComboBox";
             this.metodoPagoComboBox.Size = new System.Drawing.Size(200, 25);
@@ -386,7 +441,12 @@
             // estadoComboBox
             // 
             this.estadoComboBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.ventasBindingSource, "estado", true));
+            this.estadoComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.estadoComboBox.FormattingEnabled = true;
+            this.estadoComboBox.Items.AddRange(new object[] {
+            "Pendiente",
+            "Pagada",
+            "Cancelada"});
             this.estadoComboBox.Location = new System.Drawing.Point(700, 42);
             this.estadoComboBox.Name = "estadoComboBox";
             this.estadoComboBox.Size = new System.Drawing.Size(200, 25);
@@ -402,12 +462,17 @@
             // 
             // idClienteComboBox
             // 
-            this.idClienteComboBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.ventasBindingSource, "idCliente", true));
+            this.idClienteComboBox.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.ventasBindingSource, "idCliente", true, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged));
+            this.idClienteComboBox.DataSource = this.clientesBindingSource;
+            this.idClienteComboBox.DisplayMember = "nombre";
+            this.idClienteComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.idClienteComboBox.FormattingEnabled = true;
             this.idClienteComboBox.Location = new System.Drawing.Point(170, 42);
             this.idClienteComboBox.Name = "idClienteComboBox";
             this.idClienteComboBox.Size = new System.Drawing.Size(200, 25);
             this.idClienteComboBox.TabIndex = 35;
+            this.idClienteComboBox.ValueMember = "idCliente";
+            this.idClienteComboBox.SelectionChangeCommitted += new System.EventHandler(this.idClienteComboBox_SelectionChangeCommitted);
             // 
             // idVentaLabel1
             // 
@@ -454,6 +519,9 @@
             // 
             // grpDetalle
             // 
+            this.grpDetalle.Controls.Add(this.btnTerminar);
+            this.grpDetalle.Controls.Add(this.btnLineaOk);
+            this.grpDetalle.Controls.Add(this.btnLineaCancel);
             this.grpDetalle.Controls.Add(this.bnDetalle);
             this.grpDetalle.Controls.Add(this.tsDetalle);
             this.grpDetalle.Controls.Add(this.pnlLinea);
@@ -466,6 +534,40 @@
             this.grpDetalle.TabIndex = 35;
             this.grpDetalle.TabStop = false;
             this.grpDetalle.Text = "Detalles de la venta";
+            // 
+            // btnTerminar
+            // 
+            this.btnTerminar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
+            this.btnTerminar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTerminar.Font = new System.Drawing.Font("Segoe UI Semibold", 16F, System.Drawing.FontStyle.Bold);
+            this.btnTerminar.Location = new System.Drawing.Point(468, 330);
+            this.btnTerminar.Name = "btnTerminar";
+            this.btnTerminar.Click += new System.EventHandler(this.btnTerminar_Click);
+            this.btnTerminar.Size = new System.Drawing.Size(158, 48);
+            this.btnTerminar.TabIndex = 6;
+            this.btnTerminar.Text = "Terminar";
+            this.btnTerminar.UseVisualStyleBackColor = false;
+            // 
+            // btnLineaOk
+            // 
+            this.btnLineaOk.AccessibleRole = System.Windows.Forms.AccessibleRole.None;
+            this.btnLineaOk.Image = global::DAM2_DI_PetSunrise_DeLuca_Tatiana.Properties.Resources.ok;
+            this.btnLineaOk.Location = new System.Drawing.Point(934, 323);
+            this.btnLineaOk.Name = "btnLineaOk";
+            this.btnLineaOk.Click += new System.EventHandler(this.btnLineaOk_Click);
+            this.btnLineaOk.Size = new System.Drawing.Size(56, 53);
+            this.btnLineaOk.TabIndex = 4;
+            this.btnLineaOk.UseVisualStyleBackColor = true;
+            // 
+            // btnLineaCancel
+            // 
+            this.btnLineaCancel.Image = global::DAM2_DI_PetSunrise_DeLuca_Tatiana.Properties.Resources.cancel;
+            this.btnLineaCancel.Location = new System.Drawing.Point(1012, 323);
+            this.btnLineaCancel.Name = "btnLineaCancel";
+            this.btnLineaCancel.Click += new System.EventHandler(this.btnLineaCancel_Click);
+            this.btnLineaCancel.Size = new System.Drawing.Size(56, 53);
+            this.btnLineaCancel.TabIndex = 3;
+            this.btnLineaCancel.UseVisualStyleBackColor = true;
             // 
             // bnDetalle
             // 
@@ -562,6 +664,7 @@
             this.tsbDNuevo.Image = ((System.Drawing.Image)(resources.GetObject("tsbDNuevo.Image")));
             this.tsbDNuevo.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbDNuevo.Name = "tsbDNuevo";
+            this.tsbDNuevo.Click += new System.EventHandler(this.tsbDNuevo_Click);
             this.tsbDNuevo.Size = new System.Drawing.Size(36, 36);
             this.tsbDNuevo.Text = "Añadir línea";
             this.tsbDNuevo.ToolTipText = "Añadir un producto a la venta";
@@ -572,6 +675,7 @@
             this.tsbDEditar.Image = ((System.Drawing.Image)(resources.GetObject("tsbDEditar.Image")));
             this.tsbDEditar.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbDEditar.Name = "tsbDEditar";
+            this.tsbDEditar.Click += new System.EventHandler(this.tsbDEditar_Click);
             this.tsbDEditar.Size = new System.Drawing.Size(36, 36);
             this.tsbDEditar.Text = "Editar línea";
             this.tsbDEditar.ToolTipText = "Editar la línea seleccionada";
@@ -582,6 +686,7 @@
             this.tsbDEliminar.Image = ((System.Drawing.Image)(resources.GetObject("tsbDEliminar.Image")));
             this.tsbDEliminar.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbDEliminar.Name = "tsbDEliminar";
+            this.tsbDEliminar.Click += new System.EventHandler(this.tsbDEliminar_Click);
             this.tsbDEliminar.Size = new System.Drawing.Size(36, 36);
             this.tsbDEliminar.Text = "Eliminar línea";
             this.tsbDEliminar.ToolTipText = "Eliminar la línea seleccionada";
@@ -610,6 +715,7 @@
             // 
             // picProducto
             // 
+            this.picProducto.DataBindings.Add(new System.Windows.Forms.Binding("ImageLocation", this.fKProductosCategoriasBindingSource, "imagen", true, System.Windows.Forms.DataSourceUpdateMode.Never));
             this.picProducto.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.picProducto.Location = new System.Drawing.Point(0, 2);
             this.picProducto.Name = "picProducto";
@@ -629,13 +735,22 @@
             // 
             // cboCategoria
             // 
+            this.cboCategoria.DataSource = this.categoriasBindingSource;
+            this.cboCategoria.DisplayMember = "nombre";
             this.cboCategoria.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboCategoria.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboCategoria.FormattingEnabled = true;
             this.cboCategoria.Location = new System.Drawing.Point(190, 8);
             this.cboCategoria.Name = "cboCategoria";
+            this.cboCategoria.SelectionChangeCommitted += new System.EventHandler(this.cboCategoria_SelectionChangeCommitted);
             this.cboCategoria.Size = new System.Drawing.Size(270, 25);
             this.cboCategoria.TabIndex = 0;
+            this.cboCategoria.ValueMember = "idCategoria";
+            // 
+            // categoriasBindingSource
+            // 
+            this.categoriasBindingSource.DataMember = "Categorias";
+            this.categoriasBindingSource.DataSource = this.petSunriseDBDataSet;
             // 
             // lblProductoTxt
             // 
@@ -648,13 +763,23 @@
             // 
             // cboProducto
             // 
+            this.cboProducto.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.detalleVentasBindingSource, "idProducto", true, System.Windows.Forms.DataSourceUpdateMode.Never));
+            this.cboProducto.DataSource = this.fKProductosCategoriasBindingSource;
+            this.cboProducto.DisplayMember = "nombre";
             this.cboProducto.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboProducto.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboProducto.FormattingEnabled = true;
             this.cboProducto.Location = new System.Drawing.Point(190, 42);
             this.cboProducto.Name = "cboProducto";
+            this.cboProducto.SelectionChangeCommitted += new System.EventHandler(this.cboProducto_SelectionChangeCommitted);
             this.cboProducto.Size = new System.Drawing.Size(270, 25);
             this.cboProducto.TabIndex = 1;
+            this.cboProducto.ValueMember = "idProducto";
+            // 
+            // fKProductosCategoriasBindingSource
+            // 
+            this.fKProductosCategoriasBindingSource.DataMember = "FK_Productos_Categorias";
+            this.fKProductosCategoriasBindingSource.DataSource = this.categoriasBindingSource;
             // 
             // lblCantidadTxt
             // 
@@ -671,6 +796,8 @@
             this.numCantidad.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numCantidad.Location = new System.Drawing.Point(570, 8);
             this.numCantidad.Name = "numCantidad";
+            this.numCantidad.ValueChanged += new System.EventHandler(this.numCantidad_ValueChanged);
+            this.numCantidad.ReadOnly = true;
             this.numCantidad.Size = new System.Drawing.Size(90, 25);
             this.numCantidad.TabIndex = 2;
             // 
@@ -685,7 +812,7 @@
             // 
             // txtMarca
             // 
-            this.txtMarca.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.detalleVentasBindingSource, "marca", true));
+            this.txtMarca.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.fKProductosCategoriasBindingSource, "marca", true, System.Windows.Forms.DataSourceUpdateMode.Never));
             this.txtMarca.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMarca.Location = new System.Drawing.Point(570, 42);
             this.txtMarca.Name = "txtMarca";
@@ -708,6 +835,7 @@
             this.txtPrecioUnitario.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPrecioUnitario.Location = new System.Drawing.Point(890, 8);
             this.txtPrecioUnitario.Name = "txtPrecioUnitario";
+            this.txtPrecioUnitario.TextChanged += new System.EventHandler(this.numCantidad_ValueChanged);
             this.txtPrecioUnitario.ReadOnly = true;
             this.txtPrecioUnitario.Size = new System.Drawing.Size(108, 25);
             this.txtPrecioUnitario.TabIndex = 4;
@@ -768,8 +896,8 @@
             this.dgvLineas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLineas.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dataGridViewTextBoxColumn7,
-            this.dataGridViewTextBoxColumn8,
-            this.dataGridViewTextBoxColumn10,
+            this.colProducto,
+            this.colMarca,
             this.dataGridViewTextBoxColumn4,
             this.dataGridViewTextBoxColumn5,
             this.dataGridViewTextBoxColumn6,
@@ -792,20 +920,29 @@
             this.dataGridViewTextBoxColumn7.HeaderText = "Categoría";
             this.dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
             this.dataGridViewTextBoxColumn7.ReadOnly = true;
+            this.dataGridViewTextBoxColumn7.Visible = false;
             // 
-            // dataGridViewTextBoxColumn8
+            // colProducto
             // 
-            this.dataGridViewTextBoxColumn8.DataPropertyName = "nombreProducto";
-            this.dataGridViewTextBoxColumn8.HeaderText = "Producto";
-            this.dataGridViewTextBoxColumn8.Name = "dataGridViewTextBoxColumn8";
-            this.dataGridViewTextBoxColumn8.ReadOnly = true;
+            this.colProducto.DataPropertyName = "idProducto";
+            this.colProducto.DataSource = this.productosBindingSource;
+            this.colProducto.DisplayMember = "nombre";
+            this.colProducto.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.Nothing;
+            this.colProducto.HeaderText = "Producto";
+            this.colProducto.Name = "colProducto";
+            this.colProducto.ReadOnly = true;
+            this.colProducto.ValueMember = "idProducto";
             // 
-            // dataGridViewTextBoxColumn10
+            // colMarca
             // 
-            this.dataGridViewTextBoxColumn10.DataPropertyName = "marca";
-            this.dataGridViewTextBoxColumn10.HeaderText = "Marca";
-            this.dataGridViewTextBoxColumn10.Name = "dataGridViewTextBoxColumn10";
-            this.dataGridViewTextBoxColumn10.ReadOnly = true;
+            this.colMarca.DataPropertyName = "idProducto";
+            this.colMarca.DataSource = this.productosBindingSource;
+            this.colMarca.DisplayMember = "marca";
+            this.colMarca.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.Nothing;
+            this.colMarca.HeaderText = "Marca";
+            this.colMarca.Name = "colMarca";
+            this.colMarca.ReadOnly = true;
+            this.colMarca.ValueMember = "idProducto";
             // 
             // dataGridViewTextBoxColumn4
             // 
@@ -863,6 +1000,7 @@
             // pnlSuperior
             // 
             this.pnlSuperior.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(178)))));
+            this.pnlSuperior.Controls.Add(this.grpBusqueda);
             this.pnlSuperior.Controls.Add(this.tsAcciones);
             this.pnlSuperior.Controls.Add(this.bnVentas);
             this.pnlSuperior.Dock = System.Windows.Forms.DockStyle.Top;
@@ -898,6 +1036,7 @@
             this.tsbNuevo.Name = "tsbNuevo";
             this.tsbNuevo.Size = new System.Drawing.Size(44, 44);
             this.tsbNuevo.ToolTipText = "Añadir nueva venta";
+            this.tsbNuevo.Click += new System.EventHandler(this.tsbNuevo_Click);
             // 
             // tsbEditar
             // 
@@ -907,6 +1046,7 @@
             this.tsbEditar.Name = "tsbEditar";
             this.tsbEditar.Size = new System.Drawing.Size(44, 44);
             this.tsbEditar.ToolTipText = "Editar venta actual";
+            this.tsbEditar.Click += new System.EventHandler(this.tsbEditar_Click);
             // 
             // tsbEliminar
             // 
@@ -914,6 +1054,7 @@
             this.tsbEliminar.Image = ((System.Drawing.Image)(resources.GetObject("tsbEliminar.Image")));
             this.tsbEliminar.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbEliminar.Name = "tsbEliminar";
+            this.tsbEliminar.Click += new System.EventHandler(this.tsbEliminar_Click);
             this.tsbEliminar.Size = new System.Drawing.Size(44, 44);
             this.tsbEliminar.ToolTipText = "Eliminar la venta actual";
             // 
@@ -928,6 +1069,7 @@
             this.tsbGuardar.Image = ((System.Drawing.Image)(resources.GetObject("tsbGuardar.Image")));
             this.tsbGuardar.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbGuardar.Name = "tsbGuardar";
+            this.tsbGuardar.Click += new System.EventHandler(this.tsbGuardar_Click);
             this.tsbGuardar.Size = new System.Drawing.Size(44, 44);
             this.tsbGuardar.ToolTipText = "Guardar cambios";
             // 
@@ -1033,6 +1175,104 @@
             // 
             this.detalleVentasTableAdapter.ClearBeforeFill = true;
             // 
+            // petSunriseDBDataSetBindingSource
+            // 
+            this.petSunriseDBDataSetBindingSource.DataSource = this.petSunriseDBDataSet;
+            this.petSunriseDBDataSetBindingSource.Position = 0;
+            // 
+            // categoriasTableAdapter
+            // 
+            this.categoriasTableAdapter.ClearBeforeFill = true;
+            // 
+            // productosTableAdapter
+            // 
+            this.productosTableAdapter.ClearBeforeFill = true;
+            // 
+            // clientesBindingSource
+            // 
+            this.clientesBindingSource.DataMember = "Clientes";
+            this.clientesBindingSource.DataSource = this.petSunriseDBDataSet;
+            // 
+            // productosBindingSource
+            // 
+            this.productosBindingSource.DataMember = "Productos";
+            this.productosBindingSource.DataSource = this.petSunriseDBDataSet;
+            // 
+            // clientesTableAdapter
+            // 
+            this.clientesTableAdapter.ClearBeforeFill = true;
+            // 
+            // proveedoresTableAdapter
+            // 
+            this.proveedoresTableAdapter.ClearBeforeFill = true;
+            // 
+            // empleadosTableAdapter
+            // 
+            this.empleadosTableAdapter.ClearBeforeFill = true;
+            // 
+            // 
+            // grpBusqueda
+            // 
+            this.grpBusqueda.Controls.Add(this.cboBuscarPor);
+            this.grpBusqueda.Controls.Add(this.txtBuscar);
+            this.grpBusqueda.Controls.Add(this.btnBuscar);
+            this.grpBusqueda.Controls.Add(this.btnLimpiar);
+            this.grpBusqueda.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpBusqueda.ForeColor = System.Drawing.Color.Maroon;
+            this.grpBusqueda.Location = new System.Drawing.Point(738, 2);
+            this.grpBusqueda.Name = "grpBusqueda";
+            this.grpBusqueda.Size = new System.Drawing.Size(356, 72);
+            this.grpBusqueda.TabIndex = 0;
+            this.grpBusqueda.TabStop = false;
+            this.grpBusqueda.Text = "Filtrar Búsqueda";
+            // 
+            // cboBuscarPor
+            // 
+            this.cboBuscarPor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboBuscarPor.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboBuscarPor.FormattingEnabled = true;
+            this.cboBuscarPor.Items.AddRange(new object[] {
+            "Nombre Cliente",
+            "Dni Cliente",
+            "Metodo Pago",
+            "Estado",
+            "Notas"});
+            this.cboBuscarPor.Location = new System.Drawing.Point(10, 18);
+            this.cboBuscarPor.Name = "cboBuscarPor";
+            this.cboBuscarPor.Size = new System.Drawing.Size(210, 25);
+            this.cboBuscarPor.TabIndex = 0;
+            // 
+            // txtBuscar
+            // 
+            this.txtBuscar.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtBuscar.Location = new System.Drawing.Point(10, 43);
+            this.txtBuscar.Name = "txtBuscar";
+            this.txtBuscar.Size = new System.Drawing.Size(210, 25);
+            this.txtBuscar.TabIndex = 1;
+            // 
+            // btnBuscar
+            // 
+            this.btnBuscar.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBuscar.ForeColor = System.Drawing.Color.Black;
+            this.btnBuscar.Location = new System.Drawing.Point(226, 18);
+            this.btnBuscar.Name = "btnBuscar";
+            this.btnBuscar.Size = new System.Drawing.Size(58, 50);
+            this.btnBuscar.TabIndex = 2;
+            this.btnBuscar.Text = "Filtrar";
+            this.btnBuscar.UseVisualStyleBackColor = true;
+            this.btnBuscar.Click += new System.EventHandler(this.btnBuscar_Click);
+            // 
+            // btnLimpiar
+            // 
+            this.btnLimpiar.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLimpiar.ForeColor = System.Drawing.Color.Black;
+            this.btnLimpiar.Location = new System.Drawing.Point(288, 18);
+            this.btnLimpiar.Name = "btnLimpiar";
+            this.btnLimpiar.Size = new System.Drawing.Size(58, 50);
+            this.btnLimpiar.TabIndex = 3;
+            this.btnLimpiar.Text = "Limpiar";
+            this.btnLimpiar.UseVisualStyleBackColor = true;
+            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
             // formVentas
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1047,6 +1287,7 @@
             this.Name = "formVentas";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Pet Sunrise - Ventas";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.formVentas_FormClosing);
             this.Load += new System.EventHandler(this.formVentas_Load);
             ((System.ComponentModel.ISupportInitialize)(this.petSunriseDBDataSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ventasBindingSource)).EndInit();
@@ -1066,6 +1307,8 @@
             this.pnlLinea.ResumeLayout(false);
             this.pnlLinea.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picProducto)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.categoriasBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.fKProductosCategoriasBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCantidad)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLineas)).EndInit();
             this.pnlSuperior.ResumeLayout(false);
@@ -1075,6 +1318,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.bnVentas)).EndInit();
             this.bnVentas.ResumeLayout(false);
             this.bnVentas.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.petSunriseDBDataSetBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.clientesBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.productosBindingSource)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1147,8 +1393,8 @@
         private System.Windows.Forms.Label lblEur3;
         private System.Windows.Forms.Label lblEur4;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn8;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn10;
+        private System.Windows.Forms.DataGridViewComboBoxColumn colProducto;
+        private System.Windows.Forms.DataGridViewComboBoxColumn colMarca;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
@@ -1156,5 +1402,25 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn9;
+        private System.Windows.Forms.Button btnVentaOk;
+        private System.Windows.Forms.Button btnVentaCancel;
+        private System.Windows.Forms.Button btnLineaOk;
+        private System.Windows.Forms.Button btnLineaCancel;
+        private System.Windows.Forms.Button btnTerminar;
+        private System.Windows.Forms.BindingSource petSunriseDBDataSetBindingSource;
+        private System.Windows.Forms.BindingSource categoriasBindingSource;
+        private PetSunriseDBDataSetTableAdapters.CategoriasTableAdapter categoriasTableAdapter;
+        private System.Windows.Forms.BindingSource fKProductosCategoriasBindingSource;
+        private PetSunriseDBDataSetTableAdapters.ProductosTableAdapter productosTableAdapter;
+        private System.Windows.Forms.BindingSource clientesBindingSource;
+        private System.Windows.Forms.BindingSource productosBindingSource;
+        private PetSunriseDBDataSetTableAdapters.ClientesTableAdapter clientesTableAdapter;
+        private PetSunriseDBDataSetTableAdapters.ProveedoresTableAdapter proveedoresTableAdapter;
+        private PetSunriseDBDataSetTableAdapters.EmpleadosTableAdapter empleadosTableAdapter;
+        private System.Windows.Forms.GroupBox grpBusqueda;
+        private System.Windows.Forms.ComboBox cboBuscarPor;
+        private System.Windows.Forms.TextBox txtBuscar;
+        private System.Windows.Forms.Button btnBuscar;
+        private System.Windows.Forms.Button btnLimpiar;
     }
 }

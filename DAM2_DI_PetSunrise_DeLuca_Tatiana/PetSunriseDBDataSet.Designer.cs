@@ -609,6 +609,13 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana {
                         this.tableClientes.idClienteColumn}, new global::System.Data.DataColumn[] {
                         this.tableVentas.idClienteColumn}, false);
             this.Relations.Add(this.relationFK_Ventas_Clientes);
+            this.InitExpressions();
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+        private void InitExpressions() {
+            this.tableDetalleVentas.idCategoriaColumn.Expression = "Parent(FK_DetalleVentas_Productos).idCategoria";
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2397,6 +2404,8 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana {
             
             private global::System.Data.DataColumn columnmarca;
             
+            private global::System.Data.DataColumn columnidCategoria;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             public DetalleVentasDataTable() {
@@ -2512,6 +2521,14 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public global::System.Data.DataColumn idCategoriaColumn {
+                get {
+                    return this.columnidCategoria;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -2605,6 +2622,7 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana {
                 this.columnnombreProducto = base.Columns["nombreProducto"];
                 this.columnimagenProducto = base.Columns["imagenProducto"];
                 this.columnmarca = base.Columns["marca"];
+                this.columnidCategoria = base.Columns["idCategoria"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2630,6 +2648,8 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana {
                 base.Columns.Add(this.columnimagenProducto);
                 this.columnmarca = new global::System.Data.DataColumn("marca", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnmarca);
+                this.columnidCategoria = new global::System.Data.DataColumn("idCategoria", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnidCategoria);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnidDetalleVenta}, true));
                 this.columnidDetalleVenta.AllowDBNull = false;
@@ -2646,6 +2666,7 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana {
                 this.columnnombreProducto.MaxLength = 60;
                 this.columnimagenProducto.MaxLength = 260;
                 this.columnmarca.MaxLength = 40;
+                this.columnidCategoria.ReadOnly = true;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -6364,6 +6385,22 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public int idCategoria {
+                get {
+                    try {
+                        return ((int)(this[this.tableDetalleVentas.idCategoriaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("El valor de la columna \'idCategoria\' de la tabla \'DetalleVentas\' es DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableDetalleVentas.idCategoriaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             public VentasRow VentasRow {
                 get {
                     return ((VentasRow)(this.GetParentRow(this.Table.ParentRelations["FK_DetalleVentas_Ventas"])));
@@ -6442,6 +6479,18 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
             public void SetmarcaNull() {
                 this[this.tableDetalleVentas.marcaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public bool IsidCategoriaNull() {
+                return this.IsNull(this.tableDetalleVentas.idCategoriaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "18.0.0.0")]
+            public void SetidCategoriaNull() {
+                this[this.tableDetalleVentas.idCategoriaColumn] = global::System.Convert.DBNull;
             }
         }
         

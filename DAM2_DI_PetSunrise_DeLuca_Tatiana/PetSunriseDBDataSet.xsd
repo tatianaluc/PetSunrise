@@ -1432,6 +1432,7 @@ SELECT idVenta, idCliente, idEmpleado, numFactura, fechaVenta, metodoPago, descu
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
+              <xs:element name="idCategoria" msdata:ReadOnly="true" msdata:Expression="Parent(FK_DetalleVentas_Productos).idCategoria" msprop:Generator_ColumnPropNameInRow="idCategoria" msprop:Generator_ColumnPropNameInTable="idCategoriaColumn" msprop:Generator_ColumnVarNameInTable="columnidCategoria" msprop:Generator_UserColumnName="idCategoria" type="xs:int" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>

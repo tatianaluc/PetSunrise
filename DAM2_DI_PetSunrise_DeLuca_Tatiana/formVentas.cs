@@ -44,7 +44,8 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana
         {
             enEdicion = edicion;
 
-            // consulta: solo se usa la barra de arriba, edicion: solo lo de dentro
+            // consulta solo se usa la barra de arriba
+            // edicion solo lo de dentro
             pnlSuperior.Enabled = !edicion;
 
             pnlCamposMaestro.Enabled = edicion;
@@ -53,6 +54,8 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana
             tsDetalle.Enabled = edicion;
             btnTerminar.Enabled = edicion;
             ponerLinea(false);
+
+            btnVolver.Enabled = !edicion; // solo se puede volver si no se esta añadiendo o editando
         }
 
         // la linea solo se puede tocar despues de darle a añadir o editar linea
@@ -113,8 +116,12 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana
 
         private void tsbEditar_Click(object sender, EventArgs e)
         {
-            guardar();
-            if (petSunriseDBDataSet.HasChanges()) return;
+            // si ya se estaba editando (venta aceptada) no se guarda a medias, solo se reabre
+            if (!enEdicion)
+            {
+                guardar();
+                if (petSunriseDBDataSet.HasChanges()) return;
+            }
             ponerModo(true);
         }
 
@@ -131,7 +138,6 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana
         private void idClienteComboBox_SelectionChangeCommitted(object sender, EventArgs e)
         {
             DataRowView cliente = (DataRowView)idClienteComboBox.SelectedItem;
-            nombreClienteTextBox.Text = cliente["nombre"].ToString();
             dniClienteTextBox.Text = cliente["dni"].ToString();
             direccionVentaTextBox.Text = cliente["direccion"].ToString();
             metodoPagoComboBox.Text = cliente["metodoPagoHabitual"].ToString();
@@ -149,6 +155,8 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana
             // una vez confirmada la venta se desactivan sus botones
             btnVentaOk.Enabled = false;
             btnVentaCancel.Enabled = false;
+            pnlCamposMaestro.Enabled = false; // al aceptar, los datos de la venta ya no se pueden tocar
+            pnlSuperior.Enabled = true; // la barra de arriba vuelve a estar activa por si hay que corregir la venta
         }
 
         // cancelar sirve para descartar los datos de venta y todos sus detalles
@@ -199,7 +207,8 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana
             cboProducto_SelectionChangeCommitted(sender, e);
         }
 
-        // al cambiar de producto la linea se queda con su codigo y su precio, el resto sale de la relacion
+        // al cambiar de producto la linea se queda con su codigo y su precio
+        // lo demas se rellena con el precio unitario y la cantidad, que por defecto es 1
         private void cboProducto_SelectionChangeCommitted(object sender, EventArgs e)
         {
             DataRowView linea = (DataRowView)detalleVentasBindingSource.Current;
@@ -244,9 +253,10 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana
                 return;
             }
             // el total base es la suma de las lineas, y el neto lleva el descuento y los impuestos
-            importeBaseTextBox.Text = petSunriseDBDataSet.DetalleVentas.Compute("SUM(totalLinea)", "idVenta = " + idVentaLabel1.Text).ToString();
-            importeTotalTextBox.Text = (decimal.Parse(importeBaseTextBox.Text) * (100 - descuentoNumericUpDown.Value) / 100 * (100 + taxNumericUpDown.Value) / 100).ToString("N2");
-            ponerModo(false);
+          //  importeBaseTextBox.Text = petSunriseDBDataSet.DetalleVentas.Compute("SUM(totalLinea)", "idVenta = " + idVentaLabel1.Text).ToString();
+           // importeTotalTextBox.Text = (decimal.Parse(importeBaseTextBox.Text) * (100 - descuentoNumericUpDown.Value) / 100 * (100 + taxNumericUpDown.Value) / 100).ToString("N2");
+            ponerModo(false); // vuelve a consulta y se reactivan todos los botones
+            guardar();        // se guarda en la base de datos, para salir esta el boton volver
         }
 
         // doble confirmación de cerrar para que no se pierdan datos
@@ -257,6 +267,13 @@ namespace DAM2_DI_PetSunrise_DeLuca_Tatiana
                 if (MessageBox.Show("Hay cambios sin guardar, ¿desea salir?", "Salir", MessageBoxButtons.YesNo) == DialogResult.No)
                     e.Cancel = true;
             }
+        }
+
+        private void btnVolver_Click(object sender, EventArgs e)
+        {
+            //si solo esta en consulta y quiree volver al menu principal, se cierra el formulario
+            //el resto de los casos ya se ha controlado en el evento FormClosing
+            this.Close();
         }
     }
 }
